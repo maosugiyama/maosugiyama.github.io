@@ -130,13 +130,16 @@ footer{ font-size:12.5px; color:var(--slate); max-width:56em }
 .caveat{ border:1px solid var(--line); border-left:3px solid var(--klyukva); background:var(--paper); padding:14px 18px; max-width:52em }
 .caveat h2{ font-size:15px; font-family:var(--f-ja); font-weight:700 }
 .caveat ul{ margin:8px 0 0; padding-left:1.3em; font-size:14px } .caveat li+li{ margin-top:3px }
+:root{ --cat:52,98,146 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --cat:132,176,220 } }
+:root[data-theme="dark"]{ --cat:132,176,220 }
 #catsvg{ width:100%; height:auto; display:block; background:var(--bg); border:1px solid var(--line) }
 #catsvg text{ font-family:var(--f-ru); pointer-events:none }
 #catsvg .ja{ font-family:var(--f-ja) }
 #catsvg g.w{ cursor:pointer }
 #catsvg g.w:focus{ outline:none } #catsvg g.w:focus-visible circle, #catsvg g.w.sel circle{ stroke:var(--ink); stroke-width:2 }
 .catsum{ margin:0; font-size:14px }
-.catsum b{ font-family:var(--f-ru); font-size:18px; color:var(--klyukva) }
+.catsum b{ font-family:var(--f-ru); font-size:18px; color:rgb(var(--cat)) }
 #catlegend{ align-items:center } #catlegend i{ display:inline-block; width:16px; height:16px; border-radius:50%; vertical-align:-3px; margin-right:4px; border:1px solid var(--line) }
 #catpanel ul{ margin:6px 0 0; padding-left:1.2em; font-size:13px }
 #egosvg text{ font-family:var(--f-ru); fill:var(--ink); pointer-events:none }
@@ -470,7 +473,7 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
     var root=d3.pack().size([752,592]).padding(5)(d3.hierarchy({children:c.items}).sum(function(d){return d.n?Math.pow(d.n,0.8)+0.6:0}));
     var g=svg.selectAll('g.w').data(root.leaves()).join('g').attr('class','w').attr('tabindex',0).attr('transform',function(n){return 'translate('+(n.x+4)+','+(n.y+4)+')'})
       .on('mouseenter focus click',function(ev,n){ svg.selectAll('g.w').classed('sel',false); d3.select(this).classed('sel',true); info(c,n.data) });
-    g.append('circle').attr('r',function(n){return n.r}).attr('fill',function(n){return 'rgba(var(--heat),'+alpha(n.data.w,mx).toFixed(2)+')'}).attr('stroke','var(--line)');
+    g.append('circle').attr('r',function(n){return n.r}).attr('fill',function(n){return 'rgba(var(--cat),'+alpha(n.data.w,mx).toFixed(2)+')'}).attr('stroke','var(--bg)').attr('stroke-width',1.5);
     g.append('title').text(function(n){return n.data.l+' '+n.data.ja+' — '+n.data.n+'回・'+n.data.w+'作品'});
     var lab=g.filter(function(n){return n.r>=17});
     lab.append('text').attr('text-anchor','middle').attr('y',function(n){return n.r>=30?-1:4}).attr('font-weight',700)
@@ -478,7 +481,7 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
       .style('fill',function(n){return alpha(n.data.w,mx)>0.55?'#fff':'var(--ink)'}).text(function(n){return n.data.l});
     lab.filter(function(n){return n.r>=30}).append('text').attr('class','ja').attr('text-anchor','middle').attr('y',15).attr('font-size',10.5)
       .style('fill',function(n){return alpha(n.data.w,mx)>0.55?'#fff':'var(--slate)'}).text(function(n){return n.data.ja.length>7?n.data.ja.slice(0,6)+'…':n.data.ja});
-    document.getElementById('catlegend').innerHTML='<span>丸の大きさ:出てくる回数</span><span><i style="background:rgba(var(--heat),.16)"></i>1作品だけ</span><span><i style="background:rgba(var(--heat),'+alpha(Math.ceil(mx/2),mx).toFixed(2)+')"></i>'+Math.ceil(mx/2)+'作品</span><span><i style="background:rgba(var(--heat),1)"></i>'+mx+'作品(このカテゴリーでいちばん広い)</span>';
+    document.getElementById('catlegend').innerHTML='<span>丸の大きさ:出てくる回数</span><span><i style="background:rgba(var(--cat),.16)"></i>1作品だけ</span><span><i style="background:rgba(var(--cat),'+alpha(Math.ceil(mx/2),mx).toFixed(2)+')"></i>'+Math.ceil(mx/2)+'作品</span><span><i style="background:rgba(var(--cat),1)"></i>'+mx+'作品(このカテゴリーでいちばん広い)</span>';
     info(c,null);
   }
   C.forEach(function(c){ var b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.key=c.key; b.textContent=c.ja; b.addEventListener('click',function(){draw(c)}); chips.appendChild(b) });
