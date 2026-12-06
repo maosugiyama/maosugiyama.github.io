@@ -134,6 +134,14 @@ footer{ font-size:12.5px; color:var(--slate); max-width:56em }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --cat:132,176,220 } }
 :root[data-theme="dark"]{ --cat:132,176,220 }
 #catsvg{ width:100%; height:auto; display:block; background:var(--bg); border:1px solid var(--line) }
+table.works{ border-collapse:collapse; width:100%; font-size:14px; min-width:560px }
+table.works th{ text-align:left; font-weight:400; font-size:12px; color:var(--slate); padding:4px 10px 6px 0; border-bottom:1px solid var(--ink) }
+table.works td{ padding:6px 10px 6px 0; border-bottom:1px solid var(--line); vertical-align:baseline }
+table.works tr.first td{ border-top:1px solid var(--slate) }
+table.works .sn{ white-space:nowrap; color:var(--klyukva); font-size:12.5px }
+table.works .kwc{ color:var(--slate); font-size:13px }
+table.works .t{ font-size:16px; font-weight:700 } table.works .j{ color:var(--slate); font-size:12.5px; margin-left:10px }
+table.works .by{ font-size:13px } table.works .y{ white-space:nowrap; font-variant-numeric:tabular-nums } table.works .k{ white-space:nowrap; font-size:12px; color:var(--slate) }
 #cats [hidden]{ display:none !important }
 .strata{ display:grid; grid-template-columns:5.2em minmax(0,1fr); border-bottom:1px solid var(--line) }
 .strata .lab{ font-size:12.5px; color:var(--slate); padding:12px 0 8px; border-top:1px solid var(--line) }
@@ -187,8 +195,39 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 </aside>
 
 <nav aria-label="図の一覧">
-  <a href="#keywords">鍵語はどこに</a><a href="#cats">印象と、数えた結果</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#about">数え方</a>
+  <a href="#works">21の作品</a><a href="#keywords">鍵語はどこに</a><a href="#cats">印象と、数えた結果</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#about">数え方</a>
 </nav>
+
+<section id="works">
+  <h2>先に、聞いてみてください<small>講座で読んだ21の歌と詩</small></h2>
+  <p class="lead">印象は、聞いた人それぞれのものです。図を見る前に、一つでも聞いて(読んで)、耳に残った語を三つほど思い浮かべてみてください。そのあとで下の図とくらべると、自分の印象と、数えた結果のちがいが見えてきます。歌は、公式の音源や配信でお聞きください。</p>
+  <div class="scroll"><table class="works">
+    <thead><tr><th>回</th><th>鍵語</th><th>作品</th><th>作者・歌い手</th><th>年</th><th></th></tr></thead>
+    <tbody>
+<tr class="first"><td class="sn">第1回</td><td class="kwc ru">метафора</td><td><span class="ru t">«Катюша»</span><span class="j">カチューシャ</span></td><td class="by">詞 イサコフスキー/曲 ブランテル</td><td class="y">1938</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第2回</td><td class="kwc ru">дом・родина</td><td><span class="ru t">ДДТ «Родина»</span><span class="j">祖国</span></td><td class="by">ДДТ(シェフチュク)</td><td class="y">1991</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Родина, вернись домой»</span><span class="j">祖国よ、家へ帰れ</span></td><td class="by">シェフチュク/エメリヤーノフ</td><td class="y">2022–23</td><td class="k">詩 → 歌</td></tr>
+<tr class="first"><td class="sn">第3回</td><td class="kwc ru">дорога・путь</td><td><span class="ru t">«Дорогой длинною»</span><span class="j">長い道を</span></td><td class="by">ロマンス</td><td class="y">1924</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Полюшко-поле»</span><span class="j">野よ、野原よ</span></td><td class="by"></td><td class="y">1933–34</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Эх, дороги»</span><span class="j">ああ、道よ</span></td><td class="by"></td><td class="y">1945</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第4回</td><td class="kwc ru">тоска</td><td><span class="ru t">Несмелов «Стихи в письме»</span><span class="j">手紙の中の詩</span></td><td class="by">ネスメーロフ(ハルビン)</td><td class="y">1940</td><td class="k">詩</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Молчат Дома «Тоска»</span><span class="j">トスカ</span></td><td class="by">モルチャト・ドマ(ミンスク)</td><td class="y">2018</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第5回</td><td class="kwc ru">свобода・воля・перемены</td><td><span class="ru t">Высоцкий «Охота на волков»</span><span class="j">狼狩り</span></td><td class="by">ヴィソツキー</td><td class="y">1968</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Кино «Перемен!»</span><span class="j">変化を!</span></td><td class="by">キノー(ツォイ)</td><td class="y">1986</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第6回</td><td class="kwc ru">время・память・жить</td><td><span class="ru t">Рыжий → Молчат Дома «Судно»</span><span class="j">(ほうろうの)器</span></td><td class="by">詩 ルィジー 1997/歌 モルチャト・ドマ</td><td class="y">2018</td><td class="k">詩 → 歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Жить»</span><span class="j">生きる</span></td><td class="by">大勢の歌い手による歌</td><td class="y">2016</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">ДДТ «Новое сердце»</span><span class="j">新しい心臓</span></td><td class="by">ДДТ(シェフチュク)</td><td class="y">2000</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第7回</td><td class="kwc ru">любить</td><td><span class="ru t">«Нежность»</span><span class="j">やさしさ</span></td><td class="by">曲 パフムートワ</td><td class="y">1965</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Земфира «Хочешь?»</span><span class="j">ほしい?</span></td><td class="by">ゼムフィラ</td><td class="y">2000</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Насыров «Я — это ты»</span><span class="j">ぼくは、きみ</span></td><td class="by">ナスィロフ</td><td class="y">1997</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第8回</td><td class="kwc ru">природа</td><td><span class="ru t">Есенин «Берёза»</span><span class="j">白樺</span></td><td class="by">エセーニン</td><td class="y">1913</td><td class="k">詩</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">ДДТ «Что такое осень»</span><span class="j">秋とは何か</span></td><td class="by">ДДТ(シェフチュク)</td><td class="y">1991</td><td class="k">歌</td></tr>
+<tr class="first"><td class="sn">第9回</td><td class="kwc ru">слово</td><td><span class="ru t">ДДТ «В последнюю осень»</span><span class="j">最後の秋に</span></td><td class="by">ДДТ(シェフチュク)</td><td class="y">1992</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Пушкин «Памятник»</span><span class="j">記念碑</span></td><td class="by">プーシキン</td><td class="y">1836</td><td class="k">詩</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Земфира «Я полюбила вас»</span><span class="j">あなたを好きになりました</span></td><td class="by">ゼムフィラ</td><td class="y">2007</td><td class="k">歌</td></tr>
+    </tbody></table></div>
+  <p class="how">歌詞や詩の本文は、ここには載せていません。年は、歌や詩が発表された年です。</p>
+</section>
 
 <section id="keywords">
   <h2>鍵語は、歌詞のどこにあるか<small>講座の九つの回で掲げた鍵語を、数える</small></h2>
