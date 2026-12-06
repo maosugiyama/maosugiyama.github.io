@@ -139,7 +139,7 @@ footer{ font-size:12.5px; color:var(--slate); max-width:56em }
 #catsvg g.w{ cursor:pointer }
 #catsvg g.w:focus{ outline:none } #catsvg g.w:focus-visible circle, #catsvg g.w.sel circle{ stroke:var(--ink); stroke-width:2 }
 .catsum{ margin:0; font-size:14px }
-.catsum b{ font-family:var(--f-ru); font-size:18px; color:rgb(var(--cat)) }
+.catsum b{ font-family:var(--f-ru); font-size:18px }
 #catlegend{ align-items:center } #catlegend i{ display:inline-block; width:16px; height:16px; border-radius:50%; vertical-align:-3px; margin-right:4px; border:1px solid var(--line) }
 #catpanel ul{ margin:6px 0 0; padding-left:1.2em; font-size:13px }
 #egosvg text{ font-family:var(--f-ru); fill:var(--ink); pointer-events:none }
@@ -459,7 +459,12 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
   var C=D.cats, svg=d3.select('#catsvg'), chips=document.getElementById('catchips'), panel=document.getElementById('catpanel'), sum=document.getElementById('catsum');
   var NW=D.works.length, WT={}; D.works.forEach(function(w){WT[w.n]=w.t});
   var kwn={}; D.kw.forEach(function(k){kwn[k.l]=k.n});
-  function alpha(w,mx){ return 0.16+0.84*Math.sqrt((w-1)/Math.max(1,mx-1)) }
+  var RAMP={home:['#f6ead8','#ecc999','#d99a5b','#b06a36','#7a4324'],road:['#e4edf5','#b3cde3','#75a3cb','#41719f','#234a73'],toska:['#ebe8f1','#c8c0dc','#9c8fbf','#6c5f97','#453c6b'],free:['#e8ecee','#bcc8ce','#8499a5','#526a79','#2f4452'],time:['#f8f1d6','#ecd88c','#d8b44c','#a8862c','#6c561c'],love:['#f9e9ed','#efc3cf','#dd95ac','#b9668a','#864569'],nature:['#e9f1e2','#bfd9b0','#88b987','#4f9168','#2a644d'],word:['#e2f1f0','#a9d8d5','#69b3b3','#34868d','#1c5a66'],
+    A:['#e3eeec','#9cc5c1','#4f9299','#1f5f74','#143f5c'],B:['#f6e6ea','#e3b7c4','#c486a3','#93608f','#5d4277'],C:['#efe9d6','#c9d6a3','#8fb98a','#4d8f79','#22605f']};
+  function isDark(){ var t=document.documentElement.getAttribute('data-theme'); return t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) }
+  function ramp(key){ var r=RAMP[window.CATPAL||key]||RAMP.road; if(isDark()) r=[d3.interpolateLab(r[4],'#20232a')(0.5),r[3],r[2],r[1],r[0]]; return d3.interpolateRgbBasis(r) }
+  function alpha(w,mx){ return Math.sqrt((w-1)/Math.max(1,mx-1)) }
+  function ink(c){ var k=d3.color(c); return (0.299*k.r+0.587*k.g+0.114*k.b)<150?'#fff':'#22262e' }
   function info(c,d){
     if(!d){ panel.innerHTML='<h3 style="font-family:var(--f-head);font-size:20px">'+c.ja+'</h3><div class="sub">第'+c.s+'回の鍵語 <span class="ru">'+c.kw+'</span> のまわり</div><p style="margin:8px 0 0;color:var(--slate)">丸に触れると、その語の回数と、出てくる作品が出ます。</p>'; return }
     panel.innerHTML='<h3>'+d.l+'</h3><div class="sub">'+d.ja+'</div><div>'+d.n+'回・'+d.w+'作品</div><ul>'+d.ws.map(function(n){return '<li class="ru">'+WT[n]+'</li>'}).join('')+'</ul>';
@@ -469,19 +474,20 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
     var kws=c.kw.split('・').map(function(k){ var key=k==='перемены'?'перемена':k; return '<span class="ru">'+k+'</span> '+(kwn[key]||0)+'回' }).join('、');
     sum.innerHTML='鍵語そのものは '+kws+'。このカテゴリーの語は <b>'+c.items.length+'</b>語、あわせて <b>'+c.tot+'</b>回、<b>'+c.works+'</b>作品に出てきます。';
     svg.selectAll('*').remove();
-    var mx=d3.max(c.items,function(d){return d.w});
+    var mx=d3.max(c.items,function(d){return d.w}), rp=ramp(c.key), fill=function(n){return rp(alpha(n.data.w,mx))};
     var root=d3.pack().size([752,592]).padding(5)(d3.hierarchy({children:c.items}).sum(function(d){return d.n?Math.pow(d.n,0.8)+0.6:0}));
     var g=svg.selectAll('g.w').data(root.leaves()).join('g').attr('class','w').attr('tabindex',0).attr('transform',function(n){return 'translate('+(n.x+4)+','+(n.y+4)+')'})
       .on('mouseenter focus click',function(ev,n){ svg.selectAll('g.w').classed('sel',false); d3.select(this).classed('sel',true); info(c,n.data) });
-    g.append('circle').attr('r',function(n){return n.r}).attr('fill',function(n){return 'rgba(var(--cat),'+alpha(n.data.w,mx).toFixed(2)+')'}).attr('stroke','var(--bg)').attr('stroke-width',1.5);
+    g.append('circle').attr('r',function(n){return n.r}).attr('fill',fill).attr('stroke','var(--bg)').attr('stroke-width',1.5);
     g.append('title').text(function(n){return n.data.l+' '+n.data.ja+' — '+n.data.n+'回・'+n.data.w+'作品'});
     var lab=g.filter(function(n){return n.r>=17});
     lab.append('text').attr('text-anchor','middle').attr('y',function(n){return n.r>=30?-1:4}).attr('font-weight',700)
       .attr('font-size',function(n){return Math.max(10,Math.min(20,n.r*2.9/Math.max(4,n.data.l.length)*1.25))})
-      .style('fill',function(n){return alpha(n.data.w,mx)>0.55?'#fff':'var(--ink)'}).text(function(n){return n.data.l});
+      .style('fill',function(n){return ink(fill(n))}).text(function(n){return n.data.l});
     lab.filter(function(n){return n.r>=30}).append('text').attr('class','ja').attr('text-anchor','middle').attr('y',15).attr('font-size',10.5)
-      .style('fill',function(n){return alpha(n.data.w,mx)>0.55?'#fff':'var(--slate)'}).text(function(n){return n.data.ja.length>7?n.data.ja.slice(0,6)+'…':n.data.ja});
-    document.getElementById('catlegend').innerHTML='<span>丸の大きさ:出てくる回数</span><span><i style="background:rgba(var(--cat),.16)"></i>1作品だけ</span><span><i style="background:rgba(var(--cat),'+alpha(Math.ceil(mx/2),mx).toFixed(2)+')"></i>'+Math.ceil(mx/2)+'作品</span><span><i style="background:rgba(var(--cat),1)"></i>'+mx+'作品(このカテゴリーでいちばん広い)</span>';
+      .style('fill',function(n){return ink(fill(n))}).style('opacity',.85).text(function(n){return n.data.ja.length>7?n.data.ja.slice(0,6)+'…':n.data.ja});
+    document.getElementById('catlegend').innerHTML='<span>丸の大きさ:出てくる回数</span><span><i style="background:'+rp(0)+'"></i>1作品だけ</span><span><i style="background:'+rp(alpha(Math.ceil(mx/2),mx))+'"></i>'+Math.ceil(mx/2)+'作品</span><span><i style="background:'+rp(1)+'"></i>'+mx+'作品(このカテゴリーでいちばん広い)</span>';
+    sum.querySelectorAll('b').forEach(function(b){ b.style.color=isDark()?rp(.75):rp(.9) });
     info(c,null);
   }
   C.forEach(function(c){ var b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.key=c.key; b.textContent=c.ja; b.addEventListener('click',function(){draw(c)}); chips.appendChild(b) });
