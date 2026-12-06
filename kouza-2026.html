@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BBN3BWFDPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BBN3BWFDPK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公開講座「歌と詩でよむ「ロシア」の世界」2026 | 杉山 真央</title>
+<meta name="description" content="2026年度秋期の公開講座「歌と詩でよむ「ロシア」の世界」の記録。九つの鍵語と、受講生のみなさんが描いた「ことばの地図」。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfcfb;
+  --ink:#4d4644;
+  --ink-soft:#8a807c;
+  --ink-faint:#b5aca8;
+  --sakura:#d29aa3;
+  --sakura-deep:#bd7f8a;
+  --sakura-pale:#f7ecee;
+  --hairline:#eee3e3;
+  --serif-lat:'Cormorant Garamond', serif;
+  --serif-jp:'Noto Serif JP', serif;
+  --hand:'Caveat', cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif-lat), var(--serif-jp);
+  font-weight:300;
+  font-feature-settings:"palt";
+  line-height:2.1;
+  letter-spacing:.06em;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--sakura-pale);color:var(--sakura-deep)}
+html[data-lang="ja"] [data-l]:not([data-l~="ja"]){display:none !important}
+html[data-lang="en"] [data-l]:not([data-l~="en"]){display:none !important}
+html[data-lang="ru"] [data-l]:not([data-l~="ru"]){display:none !important}
+
+header{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 5vw;
+  background:rgba(253,252,251,.82);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.brand{
+  font-size:.82rem;letter-spacing:.32em;color:var(--ink-soft);
+  text-decoration:none;white-space:nowrap;
+}
+.brand:hover{color:var(--sakura-deep)}
+.langs{display:flex;gap:1.4em;font-size:.74rem;letter-spacing:.25em}
+.langs button{
+  all:unset;cursor:pointer;color:var(--ink-faint);
+  padding-bottom:.15em;border-bottom:1px solid transparent;
+  transition:color .4s,border-color .4s;
+}
+.langs button:hover{color:var(--sakura-deep)}
+.langs button:focus-visible{outline:1px solid var(--sakura-deep);outline-offset:4px}
+.langs button[aria-pressed="true"]{color:var(--sakura-deep);border-color:var(--sakura)}
+
+main{max-width:52rem;margin:0 auto;padding:8.5rem 6vw 5rem}
+.kicker{
+  font-family:var(--hand);font-size:1.15rem;color:var(--sakura-deep);
+  letter-spacing:.04em;display:block;margin-bottom:.6rem;
+}
+h1{
+  font-weight:400;font-size:clamp(1.25rem,3.4vw,1.7rem);
+  letter-spacing:.16em;line-height:1.9;text-wrap:balance;
+}
+.meta{font-size:.82rem;color:var(--ink-soft);margin-top:1rem;line-height:2}
+.lead{font-size:.95rem;line-height:2.4;margin:2.6rem 0 0;text-align:justify}
+
+h2{
+  font-weight:400;font-size:1rem;letter-spacing:.22em;
+  margin:4.5rem 0 1.4rem;display:flex;align-items:baseline;gap:.9rem;
+}
+h2 .ru{
+  font-style:italic;font-weight:300;font-size:.95rem;
+  color:var(--sakura);letter-spacing:.08em;
+}
+h2::after{content:"";flex:1;border-bottom:1px solid var(--hairline);transform:translateY(-.35em)}
+
+.keys{list-style:none;border-top:1px solid var(--hairline)}
+.keys li{
+  display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:1rem;
+  padding:.85rem 0;border-bottom:1px solid var(--hairline);
+  font-size:.88rem;line-height:1.9;
+}
+.keys .n{
+  font-style:italic;font-weight:300;color:var(--sakura-deep);
+  font-variant-numeric:tabular-nums;
+}
+.keys .k{font-size:1.02rem;letter-spacing:.04em}
+.keys .t{color:var(--ink-soft);margin-left:.8em;font-size:.84rem}
+
+.maps{display:grid;gap:3.2rem}
+figure{margin:0}
+figure img{
+  display:block;width:100%;height:auto;
+  border:1px solid var(--hairline);
+  box-shadow:0 10px 30px -18px rgba(77,70,68,.35);
+}
+figcaption{margin-top:1rem;font-size:.86rem;line-height:2.1}
+figcaption .ttl{display:block;font-size:1rem;letter-spacing:.06em}
+figcaption .ttl small{color:var(--ink-soft);font-size:.82rem;margin-left:.7em}
+figcaption p{color:var(--ink-soft)}
+.note{
+  margin-top:3rem;padding:1.3rem 1.6rem;background:var(--sakura-pale);
+  font-size:.86rem;line-height:2.2;
+}
+.thanks{margin-top:1.6rem;font-size:.8rem;color:var(--ink-soft);line-height:2}
+.back{
+  display:inline-block;margin-top:4rem;font-size:.8rem;letter-spacing:.2em;
+  color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--sakura);
+}
+.back:hover{color:var(--sakura-deep)}
+.mat-link{color:var(--sakura-deep);text-decoration:none;border-bottom:1px solid var(--sakura);font-size:.88rem;letter-spacing:.12em}
+.mat-link:focus-visible,.back:focus-visible{outline:1px solid var(--sakura-deep);outline-offset:4px}
+footer{
+  text-align:center;font-size:.7rem;letter-spacing:.25em;
+  color:var(--ink-faint);padding:2rem 0 3rem;
+}
+@media (max-width:640px){
+  main{padding-top:7rem}
+  .lead{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html#news">杉山 真央</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-setlang="ja" aria-pressed="true">JA</button>
+    <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+    <button type="button" data-setlang="ru" aria-pressed="false">RU</button>
+  </div>
+</header>
+
+<main>
+  <span class="kicker">
+    <span data-l="ja">公開講座 2026</span><span data-l="en">Public lecture series, 2026</span><span data-l="ru">Открытый курс, 2026</span>
+  </span>
+  <h1>
+    <span data-l="ja">歌と詩でよむ「ロシア」の世界<br>― よんで、うたって、深めよう</span>
+    <span data-l="en">Reading “Russia” through Songs and Poems<br>— read, sing, go deeper</span>
+    <span data-l="ru">«Россия» в песнях и стихах<br>— читаем, поём, вникаем</span>
+  </h1>
+  <p class="meta">
+    <span data-l="ja">名古屋外国語大学 オープンカレッジ(2026年度秋期)・全10回<br>2026年9月26日 〜 12月5日</span>
+    <span data-l="en">Open College, Nagoya University of Foreign Studies (autumn term 2026) · ten sessions<br>26 September – 5 December 2026</span>
+    <span data-l="ru">Открытый колледж Нагойского университета иностранных языков (осень 2026) · десять занятий<br>26 сентября – 5 декабря 2026</span>
+  </p>
+
+  <p class="lead">
+    <span data-l="ja">二十世紀から現在までのロシア語の歌と詩を、毎回ひとつの鍵語を手がかりに読みました。読んだのは、二十あまりの歌と詩です。選んだのは講師で、ロシアのすべてではありません。だから題の「ロシア」には、かぎかっこが付いています。鍵語は、回を重ねるごとに一枚の「ことばの地図」に置いていきました。</span>
+    <span data-l="en">We read Russian-language songs and poems from the twentieth century to the present, with one key word to guide each session. The course covered some twenty songs and poems. They were chosen by the lecturer and do not stand for all of Russia, which is why “Russia” sits in quotation marks in the title. Session by session, the key words were placed on a single “map of words.”</span>
+    <span data-l="ru">Мы читали песни и стихи на русском языке — от двадцатого века до наших дней, — каждый раз опираясь на одно ключевое слово. Всего около двадцати песен и стихотворений. Их выбрал преподаватель, и это не вся Россия — поэтому «Россия» в названии стоит в кавычках. От занятия к занятию ключевые слова ложились на одну «карту слов».</span>
+  </p>
+
+  <h2>
+    <span class="ru" lang="ru">ключевые слова</span>
+    <span data-l="ja">九つの回、九つの鍵語</span><span data-l="en">Nine sessions, nine key words</span><span data-l="ru">Девять занятий, девять слов</span>
+  </h2>
+  <ol class="keys">
+    <li><span class="n">1</span><span><span class="k" lang="ru">метафора</span><span class="t"><span data-l="ja ru">比喩</span><span data-l="en">metaphor</span></span></span></li>
+    <li><span class="n">2</span><span><span class="k" lang="ru">дом · родина</span><span class="t"><span data-l="ja ru">家・祖国</span><span data-l="en">home · homeland</span></span></span></li>
+    <li><span class="n">3</span><span><span class="k" lang="ru">дорога · путь</span><span class="t"><span data-l="ja ru">道・道のり</span><span data-l="en">road · way</span></span></span></li>
+    <li><span class="n">4</span><span><span class="k" lang="ru">тоска</span><span class="t"><span data-l="ja ru">トスカ</span><span data-l="en">toska</span></span></span></li>
+    <li><span class="n">5</span><span><span class="k" lang="ru">свобода · воля · перемены</span><span class="t"><span data-l="ja ru">自由・意志・変化</span><span data-l="en">freedom · will · change</span></span></span></li>
+    <li><span class="n">6</span><span><span class="k" lang="ru">время · память · жить</span><span class="t"><span data-l="ja ru">時・記憶・生きる</span><span data-l="en">time · memory · to live</span></span></span></li>
+    <li><span class="n">7</span><span><span class="k" lang="ru">любить</span><span class="t"><span data-l="ja ru">愛する</span><span data-l="en">to love</span></span></span></li>
+    <li><span class="n">8</span><span><span class="k" lang="ru">природа</span><span class="t"><span data-l="ja ru">自然</span><span data-l="en">nature</span></span></span></li>
+    <li><span class="n">9</span><span><span class="k" lang="ru">слово</span><span class="t"><span data-l="ja ru">ことば</span><span data-l="en">word</span></span></span></li>
+  </ol>
+
+  <h2>
+    <span class="ru" lang="ru">карты слов</span>
+    <span data-l="ja">受講生のみなさんが描いた「ことばの地図」</span><span data-l="en">The participants’ “maps of words”</span><span data-l="ru">«Карты слов», нарисованные слушателями</span>
+  </h2>
+  <p class="lead" style="margin-top:0">
+    <span data-l="ja">最終回(12月5日)は、鍵語の地図を受講生のみなさんの手で描きました。二つのグループが、同じ十回から、それぞれ一枚をつくりました。</span>
+    <span data-l="en">In the final session (5 December) the participants drew the map themselves. Two groups, having attended the same ten sessions, each made one sheet.</span>
+    <span data-l="ru">На последнем занятии (5 декабря) карту рисовали сами слушатели. Две группы после одних и тех же десяти занятий сделали каждая свой лист.</span>
+  </p>
+
+  <div class="maps" style="margin-top:2.4rem">
+    <figure>
+      <img src="image/kouza2026/map_rodina.jpg" width="1800" height="1267" loading="lazy"
+           alt="受講生が色ペンで描いたことばの地図。まんなかに大きく Родина、下に Тоска。дом、дорога、свобода、воля、перемены、природа、жить、любить、слово、время、память、песня、душа などの語が、線や矢印で結ばれている。">
+      <figcaption>
+        <span class="ttl"><span lang="ru">Родина</span><small><span data-l="ja">祖国</span><span data-l="en">homeland</span><span data-l="ru">в центре листа</span></small></span>
+        <p>
+          <span data-l="ja">まんなかに Родина、その下に Тоска。дом と дорога、свобода と воля と перемены、жить と любить、слово と время と память が、線と矢印で結ばれています。九つの鍵語のほかに、корабль、держава、отечество、осень、песня、душа、смерть、нежность なども書き足されています。</span>
+          <span data-l="en">Родина sits in the centre, with Тоска beneath it. Lines and arrows join дом and дорога; свобода, воля and перемены; жить and любить; слово, время and память. Beyond the nine key words, the group added корабль, держава, отечество, осень, песня, душа, смерть and нежность.</span>
+          <span data-l="ru">В центре — Родина, под ней — Тоска. Линиями и стрелками связаны дом и дорога; свобода, воля и перемены; жить и любить; слово, время и память. Кроме девяти ключевых слов добавлены корабль, держава, отечество, осень, песня, душа, смерть, нежность.</span>
+        </p>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="image/kouza2026/map_dusha.jpg" width="1800" height="1267" loading="lazy"
+           alt="受講生が描いたことばの地図。上に大きく РУССКАЯ ДУША の題。二つの旗の下に Родина と Свобода、そこから矢印が Перемены へ。左に猫と Жить、右に木と Тоска、下に弦楽器と音符、右下にはりねずみの絵。">
+      <figcaption>
+        <span class="ttl"><span lang="ru">Русская душа</span><small><span data-l="ja">ロシアの魂</span><span data-l="en">the Russian soul</span><span data-l="ru">название листа</span></small></span>
+        <p>
+          <span data-l="ja">題は Русская душа。Родина と Свобода から、矢印が Перемены へ向かいます。Жить には「ひたむきさ」「すべてひっくるめて“生きる”こと」、Тоска には「郷愁」と日本語が添えられ、猫、木、弦楽器、はりねずみの絵が囲んでいます。</span>
+          <span data-l="en">The sheet is titled Русская душа. Arrows run from Родина and Свобода to Перемены. Жить and Тоска carry notes in Japanese (“earnestness”, “living, all of it taken together”; “longing for home”), framed by drawings of a cat, a tree, a stringed instrument and a hedgehog.</span>
+          <span data-l="ru">Лист называется «Русская душа». От слов Родина и Свобода стрелки ведут к слову Перемены. К словам Жить и Тоска приписаны пояснения по-японски, а вокруг — кот, дерево, струнный инструмент и ёжик.</span>
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <p class="note">
+    <span data-l="ja">Родина、Свобода、Перемены、Жить、Тоска は、二枚の両方にあります。けれども、置かれた場所も、結ばれた相手もちがいます。同じ十回から、ちがう地図が生まれました。</span>
+    <span data-l="en">Родина, Свобода, Перемены, Жить and Тоска appear on both sheets — in different places, and tied to different neighbours. The same ten sessions produced two different maps.</span>
+    <span data-l="ru">Родина, Свобода, Перемены, Жить и Тоска есть на обоих листах — но стоят в разных местах и связаны с разными словами. Из одних и тех же десяти занятий получились две разные карты.</span>
+  </p>
+  <p class="thanks">
+    <span data-l="ja">二枚の地図は、描いた受講生のみなさんの承諾を得て掲載しています。十回のあいだ、ありがとうございました。</span>
+    <span data-l="en">Both maps are shown with the permission of the participants who drew them. Thank you for the ten sessions.</span>
+    <span data-l="ru">Обе карты публикуются с согласия слушателей, которые их нарисовали. Спасибо за эти десять занятий.</span>
+  </p>
+
+  <h2>
+    <span class="ru" lang="ru">материалы</span>
+    <span data-l="ja">受講生のための資料</span><span data-l="en">Materials for participants</span><span data-l="ru">Материалы для слушателей</span>
+  </h2>
+  <p class="lead" style="margin-top:0">
+    <span data-l="ja">全10回の配布資料、ふりかえりの図、ワークシート、詩と逐語訳など、35点をまとめています。この資料は、講座に参加された方にお渡ししているものです。受講生の方は、授業でお伝えしたパスワードでご覧ください。</span>
+    <span data-l="en">Thirty-five items are collected here: handouts for all ten sessions, review charts, worksheets, and poems with word-for-word translations. These materials are given to those who took part in the course. Participants, please use the password given in class.</span>
+    <span data-l="ru">Здесь собрано 35 материалов: раздаточные листы всех десяти занятий, схемы, рабочие листы, стихи с подстрочным переводом. Эти материалы получают те, кто участвовал в курсе. Слушателям: пароль сообщался на занятии.</span>
+    <br><a class="mat-link" href="https://maosugiyama.github.io/classroom-tool/materials/uta-to-shi-2026/"><span data-l="ja">資料のページを開く</span><span data-l="en">open the materials page</span><span data-l="ru">открыть страницу материалов</span> &#128274; →</a>
+  </p>
+
+  <a class="back" href="index.html#news">
+    <span data-l="ja">← 2026年の活動へ</span><span data-l="en">← back to News 2026</span><span data-l="ru">← к новостям 2026</span>
+  </a>
+</main>
+
+<footer>© Mao Sugiyama</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('[data-setlang]');
+  function setLang(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-setlang') === l));
+    });
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-setlang')); });
+  });
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'ru' || saved === 'ja') setLang(saved);
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
