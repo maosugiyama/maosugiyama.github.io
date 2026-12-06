@@ -168,6 +168,12 @@ table.works .by{ font-size:13px } table.works .y{ white-space:nowrap; font-varia
 #egopanel .fam span{ background:var(--soft); padding:1px 8px; border-radius:3px; font-size:13px }
 #egopanel .empty{ color:var(--slate) }
 button.chip[disabled]{ opacity:.45; cursor:default }
+.two .ways{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:14px }
+.two .way{ border:1px solid var(--line); background:var(--bg); padding:14px 18px 12px }
+.two .way h3{ margin:0 0 6px; font-family:var(--f-ja); font-size:13px; font-weight:400; color:var(--slate); letter-spacing:.06em }
+.two .way h3 span{ font-family:var(--f-head); font-size:22px; color:var(--ink); margin-left:10px; letter-spacing:.1em }
+.two .way:last-child h3 span{ color:var(--klyukva) }
+.two .way ul{ margin:0; padding-left:1.2em; font-size:14px } .two .way li+li{ margin-top:3px }
 dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 </style>
 </head>
@@ -178,12 +184,35 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
   <div class="kicker" style="margin-top:18px">DIGITAL HUMANITIES ・ 2026</div>
   <h1>デジタル・ヒューマニティーズでみる<br>歌と詩のことば</h1>
   <div class="intro">
-    <p>公開講座で読んだ21の歌と詩を、一語ずつ数えて、図にしました。講座の内容とは別に、講師の関心から試みたものです。丸や枡に触れると、そこにある語が出てきます。</p>
+    <p>公開講座で読んだ21の歌と詩を、一語ずつ数えて、図にしました。講座では「読む」ことをしましたが、ここでは「数える」という、別の見方を試しています。語や点に触れると、訳や回数が出てきます。</p>
     <p class="alt" lang="en">A side study by the lecturer: the words of the twenty-one songs and poems read in the course, counted and drawn. No lyrics are reproduced here — only words and their counts. The page is in Japanese.</p>
     <p class="alt" lang="ru">Опыт преподавателя вне программы курса: слова двадцати одной песни и стихотворения, прочитанных на занятиях, посчитаны и нарисованы. Текстов песен здесь нет — только слова и их количество. Страница на японском языке.</p>
   </div>
   <div class="facts"><span><b id="f-works"></b>作品</span><span><b id="f-tokens"></b>語</span><span><b id="f-lemmas"></b>種類の見出し語</span><span>1836年〜2022年</span></div>
 </header>
+
+<section id="twoways" class="two">
+  <h2>講座とは、ちがう見方です<small>読むことと、数えること</small></h2>
+  <div class="ways">
+    <div class="way">
+      <h3>公開講座では <span>読む</span></h3>
+      <ul>
+        <li>一つの作品を、はじめから終わりまで、声に出して読みました。</li>
+        <li>語の形、音、ことばの順序、だれがだれに語っているかを手がかりにしました。</li>
+        <li>受講生それぞれの読みを聞き、一つの答えにはまとめませんでした。</li>
+      </ul>
+    </div>
+    <div class="way">
+      <h3>このページでは <span>数える</span></h3>
+      <ul>
+        <li>21の作品を、いったんばらばらの語にして、数えました。</li>
+        <li>ことばの順序も、音も、前後のつながりも、ここにはありません。</li>
+        <li>そのかわり、一つの作品を読むだけでは見えない、作品をまたいだ広がりが見えます。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead">数えた図は、読みの答えではありません。読んだときの印象を、確かめたり、問いなおしたりするための、もう一つの材料です。このページは講座の内容ではなく、講師が自分の関心から、講座のあとに試みたものです。</p>
+</section>
 
 <aside class="caveat" aria-label="はじめに">
   <h2>はじめに、三つ</h2>
@@ -195,7 +224,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 </aside>
 
 <nav aria-label="図の一覧">
-  <a href="#works">21の作品</a><a href="#keywords">鍵語はどこに</a><a href="#cats">印象と、数えた結果</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#about">数え方</a>
+  <a href="#twoways">講座とのちがい</a><a href="#works">21の作品</a><a href="#keywords">鍵語はどこに</a><a href="#cats">印象と、数えた結果</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#about">数え方</a>
 </nav>
 
 <section id="works">
