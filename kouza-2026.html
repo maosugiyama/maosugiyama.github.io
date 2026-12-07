@@ -125,6 +125,11 @@ figcaption p{color:var(--ink-soft)}
   color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--sakura);
 }
 .back:hover{color:var(--sakura-deep)}
+.dh-card{display:block;max-width:26rem;margin-top:1.6rem;text-decoration:none;color:var(--sakura-deep)}
+.dh-card img{display:block;width:100%;height:auto;border:1px solid var(--hairline);box-shadow:0 10px 30px -18px rgba(77,70,68,.35);transition:transform .5s}
+.dh-card:hover img{transform:translateY(-3px)}
+.dh-card:focus-visible{outline:1px solid var(--sakura-deep);outline-offset:6px}
+.dh-cap{display:block;margin-top:.8rem;font-size:.86rem;letter-spacing:.1em;border-bottom:1px solid var(--sakura);width:fit-content}
 .mat-link{color:var(--sakura-deep);text-decoration:none;border-bottom:1px solid var(--sakura);font-size:.88rem;letter-spacing:.12em}
 .mat-link:focus-visible,.back:focus-visible{outline:1px solid var(--sakura-deep);outline-offset:4px}
 footer{
@@ -244,6 +249,23 @@ footer{
     <span data-l="ru">Здесь собрано 35 материалов: раздаточные листы всех десяти занятий, схемы, рабочие листы, стихи с подстрочным переводом. Эти материалы получают те, кто участвовал в курсе. Слушателям: пароль сообщался на занятии.</span>
     <br><a class="mat-link" href="https://maosugiyama.github.io/classroom-tool/materials/uta-to-shi-2026/"><span data-l="ja">資料のページを開く</span><span data-l="en">open the materials page</span><span data-l="ru">открыть страницу материалов</span> &#128274; →</a>
   </p>
+
+  <h2>
+    <span class="ru" lang="ru">ещё одна карта</span>
+    <span data-l="ja">もう一枚の地図 ― デジタル・ヒューマニティーズでみる</span><span data-l="en">One more map — through digital humanities</span><span data-l="ru">Ещё одна карта — глазами цифровой гуманитаристики</span>
+  </h2>
+  <p class="lead" style="margin-top:0">
+    <span data-l="ja">講座では「読む」ことをしました。それとは別に、講師の関心から、読んだ21作品の語を「数えて」図に描いてみました。試みの段階のものですが、よければご覧ください。</span>
+    <span data-l="en">Apart from the course itself, and out of the lecturer’s own interest, the words of the twenty-one works were counted and drawn. You are welcome to have a look.</span>
+    <span data-l="ru">Помимо программы курса, из собственного интереса преподавателя, слова двадцати одного произведения посчитаны и нарисованы. Загляните, если любопытно.</span>
+  </p>
+  <a class="dh-card" href="dh-kotoba-2026.html">
+    <img src="image/kouza2026/dh_network.jpg" width="638" height="537" loading="lazy"
+         alt="語根のネットワーク図。色のついた大小の丸が線で結ばれている。丸には жи-、люб-、ход- などの語根が書かれている。">
+    <span class="dh-cap">
+      <span data-l="ja">デジタル・ヒューマニティーズでみる 歌と詩のことば(試み)</span><span data-l="en">Songs and poems through digital humanities — a trial (in Japanese)</span><span data-l="ru">Слова песен и стихов глазами цифровой гуманитаристики — опыт (на японском)</span> →
+    </span>
+  </a>
 
   <a class="back" href="index.html#news">
     <span data-l="ja">← 2026年の活動へ</span><span data-l="en">← back to News 2026</span><span data-l="ru">← к новостям 2026</span>
