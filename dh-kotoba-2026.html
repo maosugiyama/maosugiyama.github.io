@@ -196,6 +196,7 @@ button.chip[disabled]{ opacity:.45; cursor:default }
 .two .way:last-child h3 span{ color:var(--klyukva) }
 .two .way ul{ margin:0; padding-left:1.2em; font-size:14px } .two .way li+li{ margin-top:3px }
 dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
+@media (max-width:700px){ nav[aria-label="図の一覧"]{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none } nav[aria-label="図の一覧"] a{ flex:none; white-space:nowrap } }
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
     <li><b>小さな集まりです。</b>21作品、2,635語しかありません。ここから言えるのは「この21作品ではこうだった」ということまでです。</li>
     <li><b>21作品を選んだのは講師です。</b>ロシア語の歌や詩の全体を表す図ではありません。</li>
     <li><b>分け方は、手で決めました。</b>語のカテゴリー、語根のまとめ方、色や温度や場所の語の一覧、線を引く基準は、<a href="#ai">生成AIが作った案</a>をもとに作成者が決めたもので、ほかの人と突きあわせてはいません。決め方が変われば、図も変わります。そのため、<a href="#method">カテゴリーの分け方はすべて載せ</a>、<a href="#sens">分け方を変えると結論がどう変わるか</a>も確かめました。</li>
-    <li><b>見出し語は、機械で付けて手で直しました。</b>直しきれていない誤りが、残っているかもしれません。</li>
+    <li><b>見出し語は、機械で付けて、誤りを直しました。</b>直すところでは生成AIを使いました。直しきれていない誤りが、残っているかもしれません。</li>
     <li><b>「印象」は、測っていません。</b>このページにあるのは数えた結果だけです。印象のほうは、読む方それぞれのものです。</li>
     <li><b>歌詞の本文は載せていません。</b>載っているのは、語と、その数だけです。</li>
   </ul>
@@ -263,8 +264,8 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 <tr class="first"><td class="sn">第2回</td><td class="kwc ru">дом・родина</td><td><span class="ru t">ДДТ «Родина»</span><span class="j">祖国</span></td><td class="by">ДДТ(シェフチュク)</td><td class="y">1991</td><td class="k">歌</td></tr>
 <tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Родина, вернись домой»</span><span class="j">祖国よ、家へ帰れ</span></td><td class="by">シェフチュク/エメリヤーノフ</td><td class="y">2022–23</td><td class="k">詩 → 歌</td></tr>
 <tr class="first"><td class="sn">第3回</td><td class="kwc ru">дорога・путь</td><td><span class="ru t">«Дорогой длинною»</span><span class="j">長い道を</span></td><td class="by">ロマンス</td><td class="y">1924</td><td class="k">歌</td></tr>
-<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Полюшко-поле»</span><span class="j">野よ、野原よ</span></td><td class="by"></td><td class="y">1933–34</td><td class="k">歌</td></tr>
-<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Эх, дороги»</span><span class="j">ああ、道よ</span></td><td class="by"></td><td class="y">1945</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Полюшко-поле»</span><span class="j">野よ、野原よ</span></td><td class="by">詞 グーセフ/曲 クニッペル</td><td class="y">1933–34</td><td class="k">歌</td></tr>
+<tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">«Эх, дороги»</span><span class="j">ああ、道よ</span></td><td class="by">詞 オシャーニン/曲 ノヴィコフ</td><td class="y">1945</td><td class="k">歌</td></tr>
 <tr class="first"><td class="sn">第4回</td><td class="kwc ru">тоска</td><td><span class="ru t">Несмелов «Стихи в письме»</span><span class="j">手紙の中の詩</span></td><td class="by">ネスメーロフ(ハルビン)</td><td class="y">1940</td><td class="k">詩</td></tr>
 <tr><td class="sn"></td><td class="kwc ru"></td><td><span class="ru t">Молчат Дома «Тоска»</span><span class="j">トスカ</span></td><td class="by">モルチャト・ドマ(ミンスク)</td><td class="y">2018</td><td class="k">歌</td></tr>
 <tr class="first"><td class="sn">第5回</td><td class="kwc ru">свобода・воля・перемены</td><td><span class="ru t">Высоцкий «Охота на волков»</span><span class="j">狼狩り</span></td><td class="by">ヴィソツキー</td><td class="y">1968</td><td class="k">歌</td></tr>
@@ -304,7 +305,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
     <div class="panel" id="catpanel" aria-live="polite"></div>
   </div>
   <p class="how" id="cathow"></p>
-  <p class="how">カテゴリーへの振り分けは、人が手で決めたものです(一語は一つのカテゴリーだけに入れました)。別の人が分ければ、別の集まりになります。基準と語の一覧は<a href="#method">「分け方を、そのまま見せる」</a>に、分け方を変えたときの結果は<a href="#sens">次の節</a>にあります。<span class="ru">ночь</span>(夜)や <span class="ru">ждать</span>(待つ)のように、どこに入れるか迷う語もあります。卑語は載せていません。</p>
+  <p class="how">カテゴリーへの振り分けは、機械的な基準ではなく、判断で決めたものです(一語は一つのカテゴリーだけに入れました)。別の人が分ければ、別の集まりになります。基準と語の一覧は<a href="#method">「分け方を、そのまま見せる」</a>に、分け方を変えたときの結果は<a href="#sens">次の節</a>にあります。<span class="ru">ночь</span>(夜)や <span class="ru">ждать</span>(待つ)のように、どこに入れるか迷う語もあります。卑語は載せていません。</p>
 </section>
 
 <section id="sens">
@@ -332,7 +333,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
     </tbody></table></div>
   <p class="lead"><b>道・動き、自由・たたかい、時・記憶・生と死</b> の三つは、どの分け方でも同じ結論でした。ほかのカテゴリーでは、迷った語の入れ先によって、いちばん広く出てくる語や、いちばん回数の多い語が入れかわります。たとえば「自然でいちばん広く出てくるのは <span class="ru">земля</span>」という結論は、<span class="ru">земля</span>(大地)を自然の語と見るか、故郷の語と見るかで変わります。</p>
   <details class="amb"><summary>動かした26語と、その入れ先</summary><ul class="altlist"><li><span class="ru">домой</span> <small>家へ</small>:家・故郷 → 道・動き</li><li><span class="ru">даль</span> <small>遠く</small>:道・動き → 家・故郷</li><li><span class="ru">вернуться</span> <small>帰る</small>:道・動き → 家・故郷</li><li><span class="ru">возвращаться</span> <small>帰ってくる</small>:道・動き → 家・故郷</li><li><span class="ru">конь</span> <small>馬</small>:道・動き → 自然</li><li><span class="ru">ждать</span> <small>待つ</small>:トスカ・心の重さ → 愛・よろこび</li><li><span class="ru">душа</span> <small>魂</small>:トスカ・心の重さ → 愛・よろこび</li><li><span class="ru">потерять</span> <small>失う</small>:トスカ・心の重さ → 時・記憶・生と死</li><li><span class="ru">волк</span> <small>狼</small>:自由・たたかい → 自然</li><li><span class="ru">судьба</span> <small>運命</small>:時・記憶・生と死 → トスカ・心の重さ</li><li><span class="ru">сердце</span> <small>心臓・心</small>:愛・よろこび → トスカ・心の重さ</li><li><span class="ru">верить</span> <small>信じる</small>:愛・よろこび → ことば・歌・声</li><li><span class="ru">встреча</span> <small>出会い・会うこと</small>:愛・よろこび → 道・動き</li><li><span class="ru">земля</span> <small>大地</small>:自然 → 家・故郷</li><li><span class="ru">ночь</span> <small>夜</small>:自然 → 時・記憶・生と死</li><li><span class="ru">поле</span> <small>野原・畑</small>:自然 → 家・故郷</li><li><span class="ru">степь</span> <small>草原</small>:自然 → 道・動き</li><li><span class="ru">осень</span> <small>秋</small>:自然 → 時・記憶・生と死</li><li><span class="ru">лето</span> <small>夏</small>:自然 → 時・記憶・生と死</li><li><span class="ru">рассвет</span> <small>夜明け</small>:自然 → 時・記憶・生と死</li><li><span class="ru">август</span> <small>八月</small>:自然 → 時・記憶・生と死</li><li><span class="ru">осенний</span> <small>秋の</small>:自然 → 時・記憶・生と死</li><li><span class="ru">весна</span> <small>春</small>:自然 → 時・記憶・生と死</li><li><span class="ru">ночка</span> <small>夜(愛称)</small>:自然 → 時・記憶・生と死</li><li><span class="ru">песня</span> <small>歌</small>:ことば・歌・声 → 愛・よろこび</li><li><span class="ru">кричать</span> <small>叫ぶ</small>:ことば・歌・声 → トスカ・心の重さ</li></ul></details>
-  <p class="how">迷った語と、もう一つの入れ先も、人が選んだものです。別の語を選べば、別の結果になります。ここで示したのは「結論が分け方にどれくらい左右されるか」の一例です。</p>
+  <p class="how">迷った語と、もう一つの入れ先も、判断で選んだものです。別の語を選べば、別の結果になります。ここで示したのは「結論が分け方にどれくらい左右されるか」の一例です。</p>
 </section>
 
 <section id="ego">
@@ -368,7 +369,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 
 <section id="landscape">
   <h2>風景の断面図<small>それぞれの作品は、どこを見ているか</small></h2>
-  <p class="lead">上の段ほど遠く・高く、下の段ほど近く・内側です。数字は、その場所を表す語の数。枡に触れると、語が出ます。上の番号は作品の番号です(いちばん下に一覧があります)。古い作品(左)は野と道と遠くを、新しい作品(右)は部屋と体を見ています。</p>
+  <p class="lead">上の段ほど遠く・高く、下の段ほど近く・内側です。数字は、その場所を表す語の数。枡に触れると、語が出ます。上の番号は作品の番号です(いちばん下に一覧があります)。古い作品(左)には野・道・遠くの語が多く、新しい作品(右)には部屋・体の語が多く出てきます。空の語は、古い作品にも新しい作品にもあります。</p>
   <div class="scroll"><table class="grid" id="landgrid"></table></div>
   <div class="note" id="lnote">枡に触れてください。</div>
 </section>
@@ -427,7 +428,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
 
 <section id="about">
   <h2>数え方について<small>図は、数える前に決めたことを映します</small></h2>
-  <p class="lead">語形の違い(<span class="ru">осень, осени, осенью</span>)は、一つの見出し語にまとめて数えました。そのかわり、格や時や音は、この図からは見えません。くり返される連(サビ)は一度だけ数えています。語根のまとめ方、色・温度・場所の語の一覧は、手で決めたものです。21作品を選んだのは講師なので、図は「ロシアの歌」ではなく、「この講座で読んだ歌」の姿です。</p>
+  <p class="lead">語形の違い(<span class="ru">осень, осени, осенью</span>)は、一つの見出し語にまとめて数えました。そのかわり、格や時や音は、この図からは見えません。くり返される連(サビ)は一度だけ数えています。語根のまとめ方、色・温度・場所の語の一覧は、機械的な基準ではなく、判断で決めたものです。21作品を選んだのは講師なので、図は「ロシアの歌」ではなく、「この講座で読んだ歌」の姿です。</p>
   <ul class="wlist" id="wlist"></ul>
 </section>
 
@@ -443,7 +444,7 @@ dfn{ font-style:normal; border-bottom:1px dotted var(--slate) }
   <p class="lead">次のことには、生成AIを使っていません。</p>
   <ul class="rules">
     <li>作品を選ぶこと、各回の鍵語を決めること、講座での読み</li>
-    <li>見出し語と品詞を付けること(形態素解析のプログラム pymorphy3 を使いました)</li>
+    <li>見出し語と品詞を付けること(形態素解析のプログラム pymorphy3 を使いました。その誤りを直すところでは、生成AIを使いました)</li>
   </ul>
   <p class="lead">生成AIが出した案は、作成者が確認し、採るかどうかを決めました。内容についての責任は、作成者にあります。生成AIは著者ではありません。</p>
 </section>
