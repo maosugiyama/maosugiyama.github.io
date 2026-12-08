@@ -164,6 +164,9 @@ details.mcat summary .crit{ display:block; font-size:13.5px; margin:2px 0 0 1.1e
 .mwords span{ white-space:nowrap } .mwords small{ color:var(--slate); font-size:11px }
 .how a, .lead a, .caveat a{ color:var(--klyukva) }
 #cats [hidden]{ display:none !important }
+#cattip{ position:fixed; z-index:50; pointer-events:none; background:var(--ink); color:var(--bg); padding:6px 12px 7px; border-radius:6px; font-size:13px; line-height:1.5; box-shadow:0 2px 10px rgba(0,0,0,.25); max-width:18em; text-align:center }
+#cattip[hidden]{ display:none }
+#cattip b{ display:block; font-size:17px } #cattip span{ display:block } #cattip small{ display:block; opacity:.75; font-size:11.5px }
 .strata{ display:grid; grid-template-columns:5.2em minmax(0,1fr); border-bottom:1px solid var(--line) }
 .strata .lab{ font-size:12.5px; color:var(--slate); padding:12px 0 8px; border-top:1px solid var(--line) }
 .strata .row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; padding:8px 0; border-top:1px solid var(--line); min-width:0 }
@@ -497,7 +500,7 @@ details.amb{ margin-top:8px }
     <div>
       <p class="lead" style="margin-top:0">円は、その年代に出てくる語の種類です。線の上の数字は、二つの年代に共通する語の数です。共通する語の割合は、どの組でも一割かそれ以下でした(7%、10%、10%)。となりあう年代だから近い、ということはありません。</p>
       <h4>三つの年代すべてに出てくる語</h4>
-      <div class="mwords"><span><b class="ru">жизнь</b> 人生・命</span><span><b class="ru">глаз</b> 目</span><span><b class="ru">знать</b> 知る</span><span><b class="ru">земля</b> 大地</span><span><b class="ru">любовь</b> 愛</span><span><b class="ru">ждать</b> 待つ</span><span><b class="ru">лететь</b> 飛ぶ</span><span><b class="ru">день</b> 日</span><span><b class="ru">красный</b> 赤い</span><span><b class="ru">солнце</b> 太陽</span><span><b class="ru">даль</b> 遠く</span><span><b class="ru">песня</b> 歌</span><span><b class="ru">ночь</b> 夜</span><span><b class="ru">вспомнить</b> 思い出す</span><span><b class="ru">идти</b> 歩いて行く</span><span><b class="ru">снег</b> 雪</span><span><b class="ru">любить</b> 愛する</span><span><b class="ru">человек</b> 人</span><span><b class="ru">час</b> 時間・時</span><span><b class="ru">гореть</b> 燃える</span><span><b class="ru">слеза</b> 涙</span><span><b class="ru">год</b> 年</span><span><b class="ru">мир</b> 世界・平和</span></div>
+      <div class="mwords"><span><b class="ru">жизнь</b> 人生・命</span><span><b class="ru">земля</b> 大地</span><span><b class="ru">лететь</b> 飛ぶ</span><span><b class="ru">глаз</b> 目</span><span><b class="ru">любовь</b> 愛</span><span><b class="ru">ждать</b> 待つ</span><span><b class="ru">знать</b> 知る</span><span><b class="ru">день</b> 日</span><span><b class="ru">даль</b> 遠く</span><span><b class="ru">песня</b> 歌</span><span><b class="ru">солнце</b> 太陽</span><span><b class="ru">красный</b> 赤い</span><span><b class="ru">ночь</b> 夜</span><span><b class="ru">вспомнить</b> 思い出す</span><span><b class="ru">идти</b> 歩いて行く</span><span><b class="ru">человек</b> 人</span><span><b class="ru">любить</b> 愛する</span><span><b class="ru">снег</b> 雪</span><span><b class="ru">слеза</b> 涙</span><span><b class="ru">гореть</b> 燃える</span><span><b class="ru">час</b> 時間・時</span><span><b class="ru">год</b> 年</span><span><b class="ru">мир</b> 世界・平和</span></div>
     </div>
   </div>
   <h4 style="margin-top:18px">一つの年代にだけ、二つ以上の作品に出てくる語</h4>
@@ -805,9 +808,15 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
   function isDark(){ var t=document.documentElement.getAttribute('data-theme'); return t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) }
   function ramp(key){ var r=RAMP[key]; if(isDark()) r=[d3.interpolateLab(r[4],'#20232a')(0.5),r[3],r[2],r[1],r[0]]; return d3.interpolateRgbBasis(r) }
   var cur=C[0], view='strata';
+  var tip=document.createElement('div'); tip.id='cattip'; tip.setAttribute('role','tooltip'); tip.hidden=true; document.body.appendChild(tip);
+  function showTip(el,d){ tip.innerHTML='<b class="ru">'+d.l+'</b><span>'+d.ja+'</span><small>'+d.n+'回・'+d.w+'作品</small>'; tip.hidden=false;
+    var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, x=r.left+r.width/2-tw/2, y=r.top-th-8;
+    x=Math.max(6,Math.min(x,document.documentElement.clientWidth-tw-6)); if(y<6) y=r.bottom+8; tip.style.left=x+'px'; tip.style.top=y+'px' }
+  function hideTip(){ tip.hidden=true }
+  window.addEventListener('scroll',hideTip,{passive:true});
   function tOf(d,mx){ return mx>1?Math.sqrt((d.w-1)/(mx-1)):1 }
   function info(c,d){
-    if(!d){ panel.innerHTML='<h3 style="font-family:var(--f-head);font-size:20px">'+c.ja+'</h3><div class="sub">第'+c.s+'回の鍵語 <span class="ru">'+c.kw+'</span> のまわり</div><p style="margin:8px 0 0;color:var(--slate)">語に触れると、訳と回数、出てくる作品が出ます。</p>'; return }
+    if(!d){ panel.innerHTML='<h3 style="font-family:var(--f-head);font-size:20px">'+c.ja+'</h3><div class="sub">第'+c.s+'回の鍵語 <span class="ru">'+c.kw+'</span> のまわり</div><p style="margin:8px 0 0;color:var(--slate)">語にカーソルを合わせる(または触れる)と、その場に訳と回数が出ます。出てくる作品は、ここに並びます。</p>'; return }
     panel.innerHTML='<h3>'+d.l+'</h3><div class="sub">'+d.ja+'</div><div>'+d.n+'回・'+d.w+'作品</div><ul>'+d.ws.map(function(n){return '<li class="ru">'+WT[n]+'</li>'}).join('')+'</ul>';
   }
   function groups(c){ var mx=d3.max(c.items,function(d){return d.w}), g=[]; for(var w=mx;w>=1;w--){ var L=c.items.filter(function(d){return d.w===w}).sort(function(a,b){return b.n-a.n||a.l.localeCompare(b.l,'ru')}); if(L.length) g.push([w,L]) } return {mx:mx,g:g} }
@@ -819,8 +828,8 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
       r[1].forEach(function(d){ var b=document.createElement('button'); b.type='button'; b.innerHTML=d.l+'<small>'+d.n+'</small>';
         b.style.fontSize=(13+Math.pow(d.n,0.72)*5)+'px'; b.style.color=rp(0.45+0.55*tOf(d,G.mx)); if(d.w>=3) b.style.fontWeight=700;
         b.setAttribute('aria-label',d.l+' '+d.ja+' '+d.n+'回 '+d.w+'作品');
-        var pick=function(){ [].forEach.call(strata.querySelectorAll('button.sel'),function(x){x.classList.remove('sel')}); b.classList.add('sel'); info(c,d) };
-        b.addEventListener('click',pick); b.addEventListener('mouseenter',pick); b.addEventListener('focus',pick); row.appendChild(b) });
+        var pick=function(){ [].forEach.call(strata.querySelectorAll('button.sel'),function(x){x.classList.remove('sel')}); b.classList.add('sel'); info(c,d); showTip(b,d) };
+        b.addEventListener('click',pick); b.addEventListener('mouseenter',pick); b.addEventListener('focus',pick); b.addEventListener('mouseleave',hideTip); b.addEventListener('blur',hideTip); row.appendChild(b) });
       strata.appendChild(row);
     });
     how.textContent='上の段ほど、多くの作品に出てくる語です。字の大きさと小さな数字は、出てくる回数。大きいのに下の段にある語は、少ない作品の中でくり返されている語です。';
@@ -838,9 +847,8 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
         var g=svg.append('g').attr('class','w').attr('tabindex',0).attr('transform','translate('+x+','+y+')').attr('aria-label',d.l+' '+d.ja+' '+d.n+'回 '+d.w+'作品');
         g.append('circle').attr('r',rad).attr('fill',rp(0.35+0.65*tOf(d,G.mx))).attr('stroke','var(--bg)').attr('stroke-width',1);
         g.append('text').attr('text-anchor','middle').attr('y',-(rad+3)).attr('font-size',fs).attr('font-weight',r[0]>=3?700:400).style('fill','var(--ink)').text(d.l);
-        g.append('title').text(d.l+' '+d.ja+' — '+d.n+'回・'+d.w+'作品');
-        var pick=function(){ svg.selectAll('g.w').classed('sel',false); g.classed('sel',true); info(c,d) };
-        g.on('mouseenter',pick).on('focus',pick).on('click',pick);
+        var pick=function(){ svg.selectAll('g.w').classed('sel',false); g.classed('sel',true); info(c,d); showTip(g.node(),d) };
+        g.on('mouseenter',pick).on('focus',pick).on('click',pick).on('mouseleave',hideTip).on('blur',hideTip);
       });
     });
     how.textContent='まんなかほど、多くの作品に出てくる語です。外の輪へ行くほど、少ない作品にしか出てきません。点の大きさは、出てくる回数。大きいのに外側にある点は、少ない作品の中でくり返されている語です。';
@@ -852,12 +860,12 @@ function grid(tbl,rows,order,cellOf,labelOf,note,sayOf){
     var rp=ramp(c.key), most=c.items.slice().sort(function(a,b){return b.n-a.n||b.w-a.w})[0], wide=c.items.slice().sort(function(a,b){return b.w-a.w||b.n-a.n})[0];
     var kws=c.kw.split('・').map(function(k){ var key=k==='перемены'?'перемена':k; return '<span class="ru">'+k+'</span> '+(kwn[key]||0)+'回' }).join('、');
     var h='鍵語そのものは '+kws+'。このカテゴリーの語は <b>'+c.items.length+'</b>語、あわせて <b>'+c.tot+'</b>回、<b>'+c.works+'</b>作品に出てきます。<br>';
-    h+= most.l===wide.l ? 'いちばん回数が多く、いちばん広く出てくるのは <b>'+most.l+'</b>('+most.n+'回・'+most.w+'作品)。'
-                        : 'いちばん回数が多いのは <b>'+most.l+'</b>('+most.n+'回・'+most.w+'作品)。いちばん広く出てくるのは <b>'+wide.l+'</b>('+wide.n+'回・'+wide.w+'作品)。';
+    h+= most.l===wide.l ? 'いちばん回数が多く、いちばん広く出てくるのは <b>'+most.l+'</b> '+most.ja+'('+most.n+'回・'+most.w+'作品)。'
+                        : 'いちばん回数が多いのは <b>'+most.l+'</b> '+most.ja+'('+most.n+'回・'+most.w+'作品)。いちばん広く出てくるのは <b>'+wide.l+'</b> '+wide.ja+'('+wide.n+'回・'+wide.w+'作品)。';
     sum.innerHTML=h; sum.querySelectorAll('b').forEach(function(b){ b.style.color=rp(isDark()?0.75:0.9) });
     strata.hidden=view!=='strata'; svgEl.toggleAttribute('hidden',view!=='rings');
     if(view==='strata') drawStrata(c); else drawRings(c);
-    info(c,null);
+    info(c,null); hideTip();
   }
   C.forEach(function(c){ var b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.key=c.key; b.textContent=c.ja; b.addEventListener('click',function(){cur=c;draw()}); chips.appendChild(b) });
   [].forEach.call(document.querySelectorAll('#catview button'),function(b){ b.addEventListener('click',function(){view=b.dataset.v;draw()}) });
