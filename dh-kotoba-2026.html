@@ -164,6 +164,11 @@ details.mcat summary .crit{ display:block; font-size:13.5px; margin:2px 0 0 1.1e
 .mwords span{ white-space:nowrap } .mwords small{ color:var(--slate); font-size:11px }
 .how a, .lead a, .caveat a{ color:var(--klyukva) }
 #cats [hidden]{ display:none !important }
+.why{ display:grid; grid-template-columns:auto auto 1fr; gap:10px 16px; align-items:center; max-width:54em; margin:10px 0 14px }
+.why>div:not(.why-a){ border:1px solid var(--line); background:var(--paper); padding:10px 16px } .why small{ display:block; font-size:11.5px; color:var(--slate) }
+.why-k{ text-align:center } .why-k b{ display:block; font-size:22px } .why-k span{ display:block; font-size:13px } .why em{ display:block; font-style:normal; font-weight:700; color:var(--klyukva); margin-top:4px; font-size:14px }
+.why-a{ font-size:22px; color:var(--klyukva) } .why .mwords{ margin:4px 0 0 } .why .mwords small{ display:inline }
+@media (max-width:640px){ .why{ grid-template-columns:1fr } .why-a{ transform:rotate(90deg); justify-self:center } }
 #cattip{ position:fixed; z-index:50; pointer-events:none; background:var(--ink); color:var(--bg); padding:6px 12px 7px; border-radius:6px; font-size:13px; line-height:1.5; box-shadow:0 2px 10px rgba(0,0,0,.25); max-width:18em; text-align:center }
 #cattip[hidden]{ display:none }
 #cattip b{ display:block; font-size:17px } #cattip span{ display:block } #cattip small{ display:block; opacity:.75; font-size:11.5px }
@@ -289,7 +294,7 @@ details.amb{ margin-top:8px }
 </aside>
 
 <nav aria-label="図の一覧">
-  <a href="#twoways">講座とのちがい</a><a href="#works">21の作品</a><a href="#keywords">鍵語はどこに</a><a href="#cats">印象と、数えた結果</a><a href="#sens">分け方がちがったら</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#era">年代でくらべる</a><a href="#sowhat">何が言えるか</a><a href="#method">分け方の一覧</a><a href="#about">数え方</a><a href="#ai">AIの利用</a>
+  <a href="#twoways">講座とのちがい</a><a href="#works">21の作品</a><a href="#keywords">鍵語はどこに</a><a href="#cats">鍵語のなかま</a><a href="#sens">分け方がちがったら</a><a href="#ego">鍵語から広がる語</a><a href="#network">語のつながり</a><a href="#stripes">色と温度</a><a href="#landscape">風景</a><a href="#verbs">動詞</a><a href="#voice">人称と時</a><a href="#camap">人称と時の地図</a><a href="#near">語彙の重なり</a><a href="#era">年代でくらべる</a><a href="#sowhat">何が言えるか</a><a href="#method">分け方の一覧</a><a href="#about">数え方</a><a href="#ai">AIの利用</a>
 </nav>
 
 <section id="works">
@@ -330,8 +335,15 @@ details.amb{ margin-top:8px }
 </section>
 
 <section id="cats">
-  <h2>聞いた印象と、数えた結果<small>鍵語のまわりの語を、カテゴリーごとに集める</small></h2>
-  <p class="lead">歌を聞いたあとに残る印象と、実際に使われている語の数は、同じとはかぎりません。21作品の語を、鍵語に合わせて八つのカテゴリーに分け、<b>何回</b>出てくるか、<b>いくつの作品に</b>出てくるかを数えました。何度もくり返されて耳に残る語と、多くの作品に少しずつ出てくる語は、別のものです。</p>
+  <h2>鍵語の「なかま」を集めて、数える<small>なぜ、語をカテゴリーに分けるのか</small></h2>
+  <p class="lead">上で見たように、講座の鍵語そのものは、歌詞にほとんど出てきません。<span class="ru">природа</span>(自然)は、21作品に一度も出てきません。それでも、歌は自然を歌っています。「自然」とは言わずに、秋、大地、空、雪と言うのです。</p>
+  <div class="why">
+    <div class="why-k"><small>鍵語</small><b class="ru">природа</b><span>自然</span><em>0回</em></div>
+    <div class="why-a" aria-hidden="true">→</div>
+    <div class="why-w"><small>歌の中にある、なかまの語</small><div class="mwords"><span><b class="ru">осень</b> 秋 <small>25回</small></span><span><b class="ru">земля</b> 大地 <small>12回</small></span><span><b class="ru">небо</b> 空 <small>8回</small></span><span><b class="ru">снег</b> 雪 <small>6回</small></span><span><b class="ru">солнце</b> 太陽 <small>6回</small></span><span><b class="ru">берёза</b> 白樺 <small>2回</small></span><span>…</span></div><em>66語・あわせて183回・19作品</em></div>
+  </div>
+  <p class="lead">ですから、鍵語だけを数えても、その主題が歌の中でどれくらい大きいかは分かりません。そこで、鍵語の「なかま」と言える語を一つのかごに集めました。このかごを、ここでは<b>カテゴリー</b>と呼びます。講座の鍵語に合わせて、八つ作りました。</p>
+  <p class="lead">かごに集めると、二つのことが数えられます。その主題の語が、<b>何回</b>出てくるか。<b>いくつの作品に</b>出てくるか。この二つは、同じではありません。一つの歌で何度もくり返されて耳に残る語と、多くの歌に少しずつ出てくる語は、別のものです。下の図で、カテゴリーを選んで確かめてください。</p>
   <div class="chips" id="catchips"><span class="cap">カテゴリー</span></div>
   <div class="chips" id="catview"><span class="cap">見方</span><button class="chip" type="button" data-v="strata" aria-pressed="true">段でみる</button><button class="chip" type="button" data-v="rings" aria-pressed="false">輪でみる</button></div>
   <p class="catsum" id="catsum" aria-live="polite"></p>
@@ -500,7 +512,7 @@ details.amb{ margin-top:8px }
     <div>
       <p class="lead" style="margin-top:0">円は、その年代に出てくる語の種類です。線の上の数字は、二つの年代に共通する語の数です。共通する語の割合は、どの組でも一割かそれ以下でした(7%、10%、10%)。となりあう年代だから近い、ということはありません。</p>
       <h4>三つの年代すべてに出てくる語</h4>
-      <div class="mwords"><span><b class="ru">жизнь</b> 人生・命</span><span><b class="ru">земля</b> 大地</span><span><b class="ru">лететь</b> 飛ぶ</span><span><b class="ru">глаз</b> 目</span><span><b class="ru">любовь</b> 愛</span><span><b class="ru">ждать</b> 待つ</span><span><b class="ru">знать</b> 知る</span><span><b class="ru">день</b> 日</span><span><b class="ru">даль</b> 遠く</span><span><b class="ru">песня</b> 歌</span><span><b class="ru">солнце</b> 太陽</span><span><b class="ru">красный</b> 赤い</span><span><b class="ru">ночь</b> 夜</span><span><b class="ru">вспомнить</b> 思い出す</span><span><b class="ru">идти</b> 歩いて行く</span><span><b class="ru">человек</b> 人</span><span><b class="ru">любить</b> 愛する</span><span><b class="ru">снег</b> 雪</span><span><b class="ru">слеза</b> 涙</span><span><b class="ru">гореть</b> 燃える</span><span><b class="ru">час</b> 時間・時</span><span><b class="ru">год</b> 年</span><span><b class="ru">мир</b> 世界・平和</span></div>
+      <div class="mwords"><span><b class="ru">жизнь</b> 人生・命</span><span><b class="ru">лететь</b> 飛ぶ</span><span><b class="ru">любовь</b> 愛</span><span><b class="ru">глаз</b> 目</span><span><b class="ru">знать</b> 知る</span><span><b class="ru">земля</b> 大地</span><span><b class="ru">ждать</b> 待つ</span><span><b class="ru">солнце</b> 太陽</span><span><b class="ru">даль</b> 遠く</span><span><b class="ru">песня</b> 歌</span><span><b class="ru">красный</b> 赤い</span><span><b class="ru">день</b> 日</span><span><b class="ru">ночь</b> 夜</span><span><b class="ru">снег</b> 雪</span><span><b class="ru">человек</b> 人</span><span><b class="ru">вспомнить</b> 思い出す</span><span><b class="ru">любить</b> 愛する</span><span><b class="ru">идти</b> 歩いて行く</span><span><b class="ru">слеза</b> 涙</span><span><b class="ru">мир</b> 世界・平和</span><span><b class="ru">год</b> 年</span><span><b class="ru">час</b> 時間・時</span><span><b class="ru">гореть</b> 燃える</span></div>
     </div>
   </div>
   <h4 style="margin-top:18px">一つの年代にだけ、二つ以上の作品に出てくる語</h4>
